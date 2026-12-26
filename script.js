@@ -121,6 +121,10 @@
   const clearFilterBtn = document.getElementById("clearFilterBtn");
   const resetFiltersBtn = document.getElementById("resetFiltersBtn");
   const bottomStyleSelect = document.getElementById("bottomStyle");
+  const packagesGrid = document.getElementById("packagesGrid");
+  const packagesMobileBar = document.getElementById("packagesMobileBar");
+  const pkgScrollPrev = document.getElementById("pkgScrollPrev");
+  const pkgScrollNext = document.getElementById("pkgScrollNext");
 
   let currentDest = "all";
   let currentStyle = "all";
@@ -177,10 +181,28 @@
       clearFilterBtn.hidden = currentDest === "all" && currentStyle === "all";
     }
 
+    if (packagesMobileBar) {
+      packagesMobileBar.hidden = visibleCount <= 1;
+    }
+
+    if (packagesGrid) {
+      packagesGrid.scrollTo({ left: 0, behavior: "auto" });
+    }
+
     if (scrollToPackages && packagesSection) {
       packagesSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  if (packagesGrid && pkgScrollPrev && pkgScrollNext) {
+    const scrollByCard = (dir) => {
+      const firstVisible = packagesGrid.querySelector(".package-card:not(.is-hidden)");
+      const step = firstVisible ? firstVisible.getBoundingClientRect().width + 14 : 300;
+      packagesGrid.scrollBy({ left: dir * step, behavior: "smooth" });
+    };
+    pkgScrollPrev.addEventListener("click", () => scrollByCard(-1));
+    pkgScrollNext.addEventListener("click", () => scrollByCard(1));
+  }
 
   destButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -335,11 +357,28 @@
         if (msg) isValid = false;
       });
 
-      if (isValid && statusBox) {
-        statusBox.classList.add("is-success");
-        statusBox.textContent =
-          "Thank you! Our Brio Travels expert will share your custom itinerary shortly (or call +91-99906 50251).";
-        form.reset();
+      if (isValid) {
+        const params = new URLSearchParams();
+        const nameVal = form.querySelector('[name="name"]')?.value.trim();
+        const destVal =
+          form.querySelector('[name="destination"]')?.value.trim() ||
+          form.querySelector('[name="package"]')?.value.trim();
+        const travelersVal = form.querySelector('[name="travelers"]')?.value.trim();
+        const styleVal = form.querySelector('[name="travelStyle"]')?.value.trim();
+
+        if (nameVal) params.set("name", nameVal);
+        if (destVal) params.set("destination", destVal);
+        if (travelersVal) params.set("travelers", travelersVal);
+        if (styleVal) params.set("style", styleVal);
+
+        if (statusBox) {
+          statusBox.classList.add("is-success");
+          statusBox.textContent =
+            "Thank you! Redirecting you to your confirmation page...";
+        }
+
+        const qs = params.toString();
+        window.location.href = qs ? `thank-you.html?${qs}` : "thank-you.html";
       }
     });
   };
