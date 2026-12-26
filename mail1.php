@@ -120,6 +120,7 @@ try {
   // Email Settings
   $mail->setFrom('tech@cognivicdigital.com', 'HR26 Holidays');
   $mail->addAddress('manishkushwahaf7@gmail.com', 'HR26 Holidays');
+  $mail->addAddress('booking@hr26holidays.com', 'HR26 Holidays');
   if ($validEmail !== '') {
     $mail->addReplyTo($validEmail, $rawName);
   }
