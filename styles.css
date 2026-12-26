@@ -2040,6 +2040,7 @@ section[id],
   }
 
   .packages-grid {
+    position: relative;
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 84%;

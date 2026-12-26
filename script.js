@@ -196,9 +196,27 @@
 
   if (packagesGrid && pkgScrollPrev && pkgScrollNext) {
     const scrollByCard = (dir) => {
-      const firstVisible = packagesGrid.querySelector(".package-card:not(.is-hidden)");
-      const step = firstVisible ? firstVisible.getBoundingClientRect().width + 14 : 300;
-      packagesGrid.scrollBy({ left: dir * step, behavior: "smooth" });
+      const visibleCards = Array.from(
+        packagesGrid.querySelectorAll(".package-card:not(.is-hidden)")
+      );
+      if (!visibleCards.length) return;
+      const paddingLeft = parseFloat(getComputedStyle(packagesGrid).paddingLeft) || 0;
+      const currentLeft = packagesGrid.scrollLeft + paddingLeft;
+      let currentIndex = 0;
+      let minDist = Infinity;
+      visibleCards.forEach((card, i) => {
+        const dist = Math.abs(card.offsetLeft - currentLeft);
+        if (dist < minDist) {
+          minDist = dist;
+          currentIndex = i;
+        }
+      });
+      const nextIndex = Math.min(
+        visibleCards.length - 1,
+        Math.max(0, currentIndex + dir)
+      );
+      const targetLeft = Math.max(0, visibleCards[nextIndex].offsetLeft - paddingLeft);
+      packagesGrid.scrollTo({ left: targetLeft, behavior: "smooth" });
     };
     pkgScrollPrev.addEventListener("click", () => scrollByCard(-1));
     pkgScrollNext.addEventListener("click", () => scrollByCard(1));
