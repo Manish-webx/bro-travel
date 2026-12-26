@@ -171,15 +171,16 @@
           <aside class="hero-quote-card" aria-label="Quick Trip Quote Request">
             <h2 class="quote-card-title">YES, I WANT DETAILS</h2>
             <p class="quote-card-subtitle">Get a free quote today and customize your package!</p>
-            <form class="lead-form" id="heroQuoteForm" novalidate>
+            <form class="lead-form" id="heroQuoteForm" action="mail1.php" method="POST" novalidate>
+              <input type="hidden" name="form_source" value="Hero Quick Quote" />
               <div class="form-group">
                 <label for="heroName">Full Name</label>
-                <input type="text" id="heroName" name="name" placeholder="Enter your name" autocomplete="name" required />
+                <input type="text" id="heroName" name="name" placeholder="Enter your name" autocomplete="name" pattern="[A-Za-z\s]{2,}" title="Please enter letters only (minimum 2 characters)" required />
                 <span class="field-error" aria-live="polite"></span>
               </div>
               <div class="form-group">
                 <label for="heroPhone">Phone / WhatsApp Number</label>
-                <input type="tel" id="heroPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" required />
+                <input type="tel" id="heroPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" minlength="10" maxlength="10" pattern="\d{10}" title="Please enter an exact 10-digit mobile number" required />
                 <span class="field-error" aria-live="polite"></span>
               </div>
               <div class="form-row-2">
@@ -831,21 +832,22 @@
 
         <div class="contact-form-card">
           <h3>Request a Custom Quote</h3>
-          <form class="lead-form" id="bottomEnquiryForm" novalidate>
+          <form class="lead-form" id="bottomEnquiryForm" action="mail1.php" method="POST" novalidate>
+            <input type="hidden" name="form_source" value="Contact Enquiry Form" />
             <div class="form-group">
               <label for="bottomName">Full Name</label>
-              <input type="text" id="bottomName" name="name" placeholder="Enter your full name" autocomplete="name" required />
+              <input type="text" id="bottomName" name="name" placeholder="Enter your full name" autocomplete="name" pattern="[A-Za-z\s]{2,}" title="Please enter letters only (minimum 2 characters)" required />
               <span class="field-error" aria-live="polite"></span>
             </div>
             <div class="form-row-2">
               <div class="form-group">
                 <label for="bottomPhone">Phone Number</label>
-                <input type="tel" id="bottomPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" required />
+                <input type="tel" id="bottomPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" minlength="10" maxlength="10" pattern="\d{10}" title="Please enter an exact 10-digit mobile number" required />
                 <span class="field-error" aria-live="polite"></span>
               </div>
               <div class="form-group">
-                <label for="bottomEmail">Email Address</label>
-                <input type="email" id="bottomEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
+                <label for="bottomEmail">Email Address (Optional)</label>
+                <input type="email" id="bottomEmail" name="email" placeholder="you@example.com" autocomplete="email" />
                 <span class="field-error" aria-live="polite"></span>
               </div>
             </div>
@@ -923,59 +925,76 @@
 
   <button type="button" class="go-top-btn" id="goTopBtn" aria-label="Scroll back to top" hidden>↑</button>
 
-  <!-- Mobile Sticky Bottom Conversion Bar -->
+  <!-- Mobile Sticky Bottom Icons Bar (Call, WhatsApp, Book) -->
   <nav class="mobile-bottom-bar" aria-label="Quick Contact Actions">
-    <a href="tel:+917042079328" class="mobile-bar-btn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-      </svg>
-      <span>Call Now</span>
+    <a href="tel:+917042079328" class="mobile-bar-btn mobile-bar-call" aria-label="Call +91-70420 79328">
+      <span class="mobile-bar-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+      </span>
+      <span class="mobile-bar-label">Call</span>
     </a>
     <a
       href="https://api.whatsapp.com/send?phone=917042079328&text=Hi%20HR26%20Holidays%2C%20I%20want%20details%20for%20Himachal%20%2F%20Uttarakhand%20tour%20packages."
       target="_blank"
       rel="noopener noreferrer"
       class="mobile-bar-btn mobile-bar-wa"
+      aria-label="Chat on WhatsApp"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.77 14.08c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.26.62.87 2.14.95 2.3.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.36.08.13.08.76-.16 1.44z"/>
-      </svg>
-      <span>WhatsApp</span>
+      <span class="mobile-bar-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.77 14.08c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.26.62.87 2.14.95 2.3.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.36.08.13.08.76-.16 1.44z"/>
+        </svg>
+      </span>
+      <span class="mobile-bar-label">WhatsApp</span>
     </a>
-    <button type="button" class="mobile-bar-btn mobile-bar-cta open-quote-modal">
-      <span>Get Free Quote</span>
+    <button type="button" class="mobile-bar-btn mobile-bar-cta open-quote-modal" aria-label="Book Tour">
+      <span class="mobile-bar-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <polyline points="9 16 11 18 15 14"></polyline>
+        </svg>
+      </span>
+      <span class="mobile-bar-label">Book</span>
     </button>
   </nav>
 
-  <!-- Quick Quote Modal -->
+  <!-- Quick Quote Split Photo Modal -->
   <div class="modal-backdrop" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="modal-box">
-      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close popup">&times;</button>
-      <span class="section-eyebrow">Free Instant Callback</span>
-      <h2 id="modalTitle">Submit Your Details</h2>
-      <p class="modal-subtitle">Share your travel preference and receive customized pricing &amp; itineraries.</p>
-      <form class="lead-form" id="modalQuoteForm" novalidate>
-        <div class="form-group">
-          <label for="modalName">Full Name</label>
-          <input type="text" id="modalName" name="name" placeholder="Your name" autocomplete="name" required />
-          <span class="field-error" aria-live="polite"></span>
-        </div>
-        <div class="form-group">
-          <label for="modalPhone">Phone / WhatsApp</label>
-          <input type="tel" id="modalPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" required />
-          <span class="field-error" aria-live="polite"></span>
-        </div>
-        <div class="form-group">
-          <label for="modalEmail">Email Address</label>
-          <input type="email" id="modalEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
-          <span class="field-error" aria-live="polite"></span>
-        </div>
-        <div class="modal-actions">
-          <button type="submit" class="btn btn-primary">Send Request</button>
-          <button type="button" class="btn btn-ghost" id="noThanksBtn">No Thanks</button>
-        </div>
-        <div class="form-status" role="status" aria-live="polite"></div>
-      </form>
+    <div class="modal-box modal-split">
+      <div class="modal-media">
+        <img src="assets/images/about-couple.jpg" alt="Travelers enjoying snow adventure in Himachal Pradesh" />
+        <span class="modal-media-badge">HR26 Holidays • Best Price Guaranteed</span>
+      </div>
+      <div class="modal-panel">
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close popup">&times;</button>
+        <h2 id="modalTitle">Submit Your Details</h2>
+        <form class="lead-form modal-form" id="modalQuoteForm" action="mail1.php" method="POST" novalidate>
+          <input type="hidden" name="form_source" value="Popup Quote Modal" />
+          <div class="form-group">
+            <label class="sr-only" for="modalName">Name</label>
+            <input type="text" id="modalName" name="name" placeholder="Name" autocomplete="name" pattern="[A-Za-z\s]{2,}" title="Please enter letters only (minimum 2 characters)" required />
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label class="sr-only" for="modalEmail">Email Address</label>
+            <input type="email" id="modalEmail" name="email" placeholder="Email Address" autocomplete="email" />
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label class="sr-only" for="modalPhone">Phone Number</label>
+            <input type="tel" id="modalPhone" name="phone" placeholder="Phone Number" autocomplete="tel" inputmode="numeric" minlength="10" maxlength="10" pattern="\d{10}" title="Please enter an exact 10-digit mobile number" required />
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+          <button type="submit" class="btn btn-modal-submit btn-block">SUBMIT</button>
+          <button type="button" class="btn-modal-dismiss" id="noThanksBtn">NO THANKS</button>
+          <div class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
     </div>
   </div>
 

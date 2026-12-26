@@ -301,11 +301,14 @@
   const noThanksBtn = document.getElementById("noThanksBtn");
   const modalNameInput = document.getElementById("modalName");
 
+  let modalOpenedOnce = false;
+
   const openModal = () => {
     if (!quoteModal) return;
+    modalOpenedOnce = true;
     quoteModal.hidden = false;
     document.body.style.overflow = "hidden";
-    if (modalNameInput) modalNameInput.focus();
+    if (modalNameInput) modalNameInput.focus({ preventScroll: true });
   };
 
   const closeModal = () => {
@@ -313,6 +316,10 @@
     quoteModal.hidden = true;
     document.body.style.overflow = "";
   };
+
+  window.setTimeout(() => {
+    if (!modalOpenedOnce && quoteModal && quoteModal.hidden) openModal();
+  }, 6000);
 
   document.querySelectorAll(".open-quote-modal").forEach((btn) => {
     btn.addEventListener("click", openModal);
@@ -336,12 +343,32 @@
   // Scoped Validation for All 3 Lead Forms (Zero cross-talk)
   const attachFormValidation = (form) => {
     if (!form) return;
+    const nameInput = form.querySelector('input[name="name"]');
     const phoneInput = form.querySelector('input[type="tel"]');
-    if (phoneInput) {
-      phoneInput.addEventListener("input", () => {
-        phoneInput.value = phoneInput.value.replace(/[^\d+\s-]/g, "");
+
+    if (nameInput) {
+      nameInput.addEventListener("input", () => {
+        nameInput.value = nameInput.value.replace(/[^A-Za-z\s]/g, "");
       });
     }
+
+    if (phoneInput) {
+      phoneInput.addEventListener("input", () => {
+        phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+      });
+    }
+
+    form.querySelectorAll(".form-group").forEach((group) => {
+      const input = group.querySelector("input, select, textarea");
+      const err = group.querySelector(".field-error");
+      if (!input || !err) return;
+      input.addEventListener("input", () => {
+        if (group.classList.contains("has-error")) {
+          group.classList.remove("has-error");
+          err.textContent = "";
+        }
+      });
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -362,10 +389,12 @@
 
         if (input.hasAttribute("required") && !val) {
           msg = "This field is required.";
+        } else if (input.name === "name" && !/^[A-Za-z\s]{2,}$/.test(val)) {
+          msg = "Please enter letters only (minimum 2 characters).";
+        } else if (input.type === "tel" && !/^\d{10}$/.test(val)) {
+          msg = "Please enter an exact 10-digit phone number (numbers only).";
         } else if (input.type === "email" && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
           msg = "Please enter a valid email address.";
-        } else if (input.type === "tel" && val && val.replace(/\D/g, "").length < 10) {
-          msg = "Please enter a valid 10-digit phone number.";
         } else if (input.type === "number" && val && Number(val) < 1) {
           msg = "Please enter at least 1 traveler.";
         }
@@ -376,27 +405,11 @@
       });
 
       if (isValid) {
-        const params = new URLSearchParams();
-        const nameVal = form.querySelector('[name="name"]')?.value.trim();
-        const destVal =
-          form.querySelector('[name="destination"]')?.value.trim() ||
-          form.querySelector('[name="package"]')?.value.trim();
-        const travelersVal = form.querySelector('[name="travelers"]')?.value.trim();
-        const styleVal = form.querySelector('[name="travelStyle"]')?.value.trim();
-
-        if (nameVal) params.set("name", nameVal);
-        if (destVal) params.set("destination", destVal);
-        if (travelersVal) params.set("travelers", travelersVal);
-        if (styleVal) params.set("style", styleVal);
-
         if (statusBox) {
           statusBox.classList.add("is-success");
-          statusBox.textContent =
-            "Thank you! Redirecting you to your confirmation page...";
+          statusBox.textContent = "Submitting your enquiry...";
         }
-
-        const qs = params.toString();
-        window.location.href = qs ? `thank-you.html?${qs}` : "thank-you.html";
+        form.submit();
       }
     });
   };
