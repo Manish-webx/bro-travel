@@ -171,22 +171,22 @@
           <aside class="hero-quote-card" aria-label="Quick Trip Quote Request">
             <h2 class="quote-card-title">YES, I WANT DETAILS</h2>
             <p class="quote-card-subtitle">Get a free quote today and customize your package!</p>
-            <form class="lead-form" id="heroQuoteForm" action="mail1.php" method="POST" novalidate>
-              <input type="hidden" name="form_source" value="Hero Quick Quote" />
+            <form class="lead-form" id="heroQuoteForm" name="heroQuoteForm" action="mail1.php" method="POST" accept-charset="UTF-8" enctype="application/x-www-form-urlencoded">
+              <input type="hidden" form="heroQuoteForm" name="form_source" value="Hero Quick Quote" />
               <div class="form-group">
                 <label for="heroName">Full Name</label>
-                <input type="text" id="heroName" name="name" placeholder="Enter your name" autocomplete="name" pattern="[A-Za-z\s]{2,}" title="Please enter letters only (minimum 2 characters)" required />
+                <input type="text" form="heroQuoteForm" id="heroName" name="name" placeholder="Enter your name" autocomplete="name" minlength="2" maxlength="80" pattern="[A-Za-z\s]{2,}" title="Please enter letters only (minimum 2 characters)" required />
                 <span class="field-error" aria-live="polite"></span>
               </div>
               <div class="form-group">
                 <label for="heroPhone">Phone / WhatsApp Number</label>
-                <input type="tel" id="heroPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" minlength="10" maxlength="10" pattern="\d{10}" title="Please enter an exact 10-digit mobile number" required />
+                <input type="tel" form="heroQuoteForm" id="heroPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" minlength="10" maxlength="10" pattern="\d{10}" title="Please enter an exact 10-digit mobile number" required />
                 <span class="field-error" aria-live="polite"></span>
               </div>
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="heroDestination">Destination</label>
-                  <select id="heroDestination" name="destination">
+                  <select form="heroQuoteForm" id="heroDestination" name="destination" required>
                     <option value="Manali">Manali</option>
                     <option value="Shimla">Shimla</option>
                     <option value="Chopta &amp; Tungnath">Chopta &amp; Tungnath</option>
@@ -198,11 +198,11 @@
                 </div>
                 <div class="form-group">
                   <label for="heroTravelers">No. of Persons</label>
-                  <input type="number" id="heroTravelers" name="travelers" min="1" max="50" value="2" required />
+                  <input type="number" form="heroQuoteForm" id="heroTravelers" name="travelers" min="1" max="50" value="2" required />
                   <span class="field-error" aria-live="polite"></span>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary btn-block">Get Free Itinerary</button>
+              <button type="submit" form="heroQuoteForm" name="submitHeroForm" class="btn btn-primary btn-block">Get Free Itinerary</button>
               <div class="form-status" role="status" aria-live="polite"></div>
             </form>
           </aside>
@@ -832,33 +832,33 @@
 
         <div class="contact-form-card">
           <h3>Request a Custom Quote</h3>
-          <form class="lead-form" id="bottomEnquiryForm" action="mail1.php" method="POST" novalidate>
-            <input type="hidden" name="form_source" value="Contact Enquiry Form" />
+          <form class="lead-form" id="bottomEnquiryForm" name="bottomEnquiryForm" action="mail1.php" method="POST" accept-charset="UTF-8" enctype="application/x-www-form-urlencoded">
+            <input type="hidden" form="bottomEnquiryForm" name="form_source" value="Contact Enquiry Form" />
             <div class="form-group">
               <label for="bottomName">Full Name</label>
-              <input type="text" id="bottomName" name="name" placeholder="Enter your full name" autocomplete="name" pattern="[A-Za-z\s]{2,}" title="Please enter letters only (minimum 2 characters)" required />
+              <input type="text" form="bottomEnquiryForm" id="bottomName" name="name" placeholder="Enter your full name" autocomplete="name" minlength="2" maxlength="80" pattern="[A-Za-z\s]{2,}" title="Please enter letters only (minimum 2 characters)" required />
               <span class="field-error" aria-live="polite"></span>
             </div>
             <div class="form-row-2">
               <div class="form-group">
                 <label for="bottomPhone">Phone Number</label>
-                <input type="tel" id="bottomPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" minlength="10" maxlength="10" pattern="\d{10}" title="Please enter an exact 10-digit mobile number" required />
+                <input type="tel" form="bottomEnquiryForm" id="bottomPhone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" minlength="10" maxlength="10" pattern="\d{10}" title="Please enter an exact 10-digit mobile number" required />
                 <span class="field-error" aria-live="polite"></span>
               </div>
               <div class="form-group">
                 <label for="bottomEmail">Email Address (Optional)</label>
-                <input type="email" id="bottomEmail" name="email" placeholder="you@example.com" autocomplete="email" />
+                <input type="email" form="bottomEnquiryForm" id="bottomEmail" name="email" placeholder="you@example.com" autocomplete="email" maxlength="120" />
                 <span class="field-error" aria-live="polite"></span>
               </div>
             </div>
             <div class="form-row-2">
               <div class="form-group">
                 <label for="bottomPackage">Package / Destination</label>
-                <input type="text" id="bottomPackage" name="package" placeholder="e.g. Manali, Shimla, Chopta" />
+                <input type="text" form="bottomEnquiryForm" id="bottomPackage" name="package" placeholder="e.g. Manali, Shimla, Chopta" maxlength="120" />
               </div>
               <div class="form-group">
                 <label for="bottomStyle">Way of Travel</label>
-                <select id="bottomStyle" name="travelStyle">
+                <select form="bottomEnquiryForm" id="bottomStyle" name="travelStyle">
                   <option value="Honeymoon">Honeymoon</option>
                   <option value="With Family">With Family</option>
                   <option value="Stranger Batch">Stranger Batch</option>
@@ -871,9 +871,9 @@
             </div>
             <div class="form-group">
               <label for="bottomMessage">Travel Dates &amp; Preferences</label>
-              <textarea id="bottomMessage" name="message" rows="3" placeholder="Preferred month, pickup city (Delhi/Chandigarh), number of travelers..."></textarea>
+              <textarea form="bottomEnquiryForm" id="bottomMessage" name="message" rows="3" maxlength="1000" placeholder="Preferred month, pickup city (Delhi/Chandigarh), number of travelers..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">Submit Enquiry</button>
+            <button type="submit" form="bottomEnquiryForm" name="submitBottomForm" class="btn btn-primary btn-block">Submit Enquiry</button>
             <div class="form-status" role="status" aria-live="polite"></div>
           </form>
         </div>
@@ -973,24 +973,24 @@
       <div class="modal-panel">
         <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close popup">&times;</button>
         <h2 id="modalTitle">Submit Your Details</h2>
-        <form class="lead-form modal-form" id="modalQuoteForm" action="mail1.php" method="POST" novalidate>
-          <input type="hidden" name="form_source" value="Popup Quote Modal" />
+        <form class="lead-form modal-form" id="modalQuoteForm" name="modalQuoteForm" action="mail1.php" method="POST" accept-charset="UTF-8" enctype="application/x-www-form-urlencoded">
+          <input type="hidden" form="modalQuoteForm" name="form_source" value="Popup Quote Modal" />
           <div class="form-group">
             <label class="sr-only" for="modalName">Name</label>
-            <input type="text" id="modalName" name="name" placeholder="Name" autocomplete="name" pattern="[A-Za-z\s]{2,}" title="Please enter letters only (minimum 2 characters)" required />
+            <input type="text" form="modalQuoteForm" id="modalName" name="name" placeholder="Name" autocomplete="name" minlength="2" maxlength="80" pattern="[A-Za-z\s]{2,}" title="Please enter letters only (minimum 2 characters)" required />
             <span class="field-error" aria-live="polite"></span>
           </div>
           <div class="form-group">
-            <label class="sr-only" for="modalEmail">Email Address</label>
-            <input type="email" id="modalEmail" name="email" placeholder="Email Address" autocomplete="email" />
+            <label class="sr-only" for="modalEmail">Email Address (Optional)</label>
+            <input type="email" form="modalQuoteForm" id="modalEmail" name="email" placeholder="Email Address (Optional)" autocomplete="email" maxlength="120" />
             <span class="field-error" aria-live="polite"></span>
           </div>
           <div class="form-group">
             <label class="sr-only" for="modalPhone">Phone Number</label>
-            <input type="tel" id="modalPhone" name="phone" placeholder="Phone Number" autocomplete="tel" inputmode="numeric" minlength="10" maxlength="10" pattern="\d{10}" title="Please enter an exact 10-digit mobile number" required />
+            <input type="tel" form="modalQuoteForm" id="modalPhone" name="phone" placeholder="Phone Number" autocomplete="tel" inputmode="numeric" minlength="10" maxlength="10" pattern="\d{10}" title="Please enter an exact 10-digit mobile number" required />
             <span class="field-error" aria-live="polite"></span>
           </div>
-          <button type="submit" class="btn btn-modal-submit btn-block">SUBMIT</button>
+          <button type="submit" form="modalQuoteForm" name="submitModalForm" class="btn btn-modal-submit btn-block">SUBMIT</button>
           <button type="button" class="btn-modal-dismiss" id="noThanksBtn">NO THANKS</button>
           <div class="form-status" role="status" aria-live="polite"></div>
         </form>

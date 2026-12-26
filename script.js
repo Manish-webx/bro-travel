@@ -358,17 +358,52 @@
       });
     }
 
+    const getFieldError = (input) => {
+      const val = input.value.trim();
+      if (input.hasAttribute("required") && !val) {
+        return "This field is required.";
+      }
+      if (input.name === "name" && !/^[A-Za-z\s]{2,}$/.test(val)) {
+        return "Please enter letters only (minimum 2 characters).";
+      }
+      if (input.type === "tel" && !/^\d{10}$/.test(val)) {
+        return "Please enter an exact 10-digit phone number (numbers only).";
+      }
+      if (input.type === "email" && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        return "Please enter a valid email address.";
+      }
+      if (input.type === "number" && val && Number(val) < 1) {
+        return "Please enter at least 1 traveler.";
+      }
+      return "";
+    };
+
     form.querySelectorAll(".form-group").forEach((group) => {
       const input = group.querySelector("input, select, textarea");
       const err = group.querySelector(".field-error");
       if (!input || !err) return;
       input.addEventListener("input", () => {
+        input.setCustomValidity("");
         if (group.classList.contains("has-error")) {
           group.classList.remove("has-error");
           err.textContent = "";
         }
       });
     });
+
+    form.addEventListener(
+      "invalid",
+      (e) => {
+        const input = e.target;
+        const group = input.closest(".form-group");
+        const err = group ? group.querySelector(".field-error") : null;
+        if (!group || !err) return;
+        const msg = getFieldError(input) || input.validationMessage;
+        group.classList.add("has-error");
+        err.textContent = msg;
+      },
+      true
+    );
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -384,21 +419,7 @@
         const err = group.querySelector(".field-error");
         if (!input || !err) return;
 
-        let msg = "";
-        const val = input.value.trim();
-
-        if (input.hasAttribute("required") && !val) {
-          msg = "This field is required.";
-        } else if (input.name === "name" && !/^[A-Za-z\s]{2,}$/.test(val)) {
-          msg = "Please enter letters only (minimum 2 characters).";
-        } else if (input.type === "tel" && !/^\d{10}$/.test(val)) {
-          msg = "Please enter an exact 10-digit phone number (numbers only).";
-        } else if (input.type === "email" && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-          msg = "Please enter a valid email address.";
-        } else if (input.type === "number" && val && Number(val) < 1) {
-          msg = "Please enter at least 1 traveler.";
-        }
-
+        const msg = getFieldError(input);
         group.classList.toggle("has-error", Boolean(msg));
         err.textContent = msg;
         if (msg) isValid = false;
