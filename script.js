@@ -406,7 +406,6 @@
     );
 
     form.addEventListener("submit", (e) => {
-      e.preventDefault();
       let isValid = true;
       const statusBox = form.querySelector(".form-status");
       if (statusBox) {
@@ -425,12 +424,14 @@
         if (msg) isValid = false;
       });
 
-      if (isValid) {
-        if (statusBox) {
-          statusBox.classList.add("is-success");
-          statusBox.textContent = "Submitting your enquiry...";
-        }
-        form.submit();
+      if (!isValid) {
+        e.preventDefault();
+        return;
+      }
+
+      if (statusBox) {
+        statusBox.classList.add("is-success");
+        statusBox.textContent = "Submitting your enquiry...";
       }
     });
   };

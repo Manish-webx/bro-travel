@@ -12,6 +12,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   exit();
 }
 
+date_default_timezone_set('Asia/Kolkata');
+
 $rawName = trim($_POST['name'] ?? '');
 $rawPhone = trim($_POST['phone'] ?? '');
 $rawEmail = trim($_POST['email'] ?? '');
@@ -113,6 +115,7 @@ try {
   $mail->Password = 'Tech@987--';
   $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
   $mail->Port = 465;
+  $mail->Timeout = 15;
 
   // Email Settings
   $mail->setFrom('tech@cognivicdigital.com', 'HR26 Holidays');
@@ -134,7 +137,9 @@ try {
     'destination' => $rawDestination,
     'travelers' => $rawTravelers,
     'style' => $rawStyle,
-  ], static fn($v) => $v !== '');
+  ], function ($v) {
+    return $v !== '';
+  });
 
   $redirectUrl = !empty($queryParams) ? 'thank-you.html?' . http_build_query($queryParams) : 'thank-you.html';
   header('Location: ' . $redirectUrl);
